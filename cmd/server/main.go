@@ -16,7 +16,11 @@ import (
 
 func main() {
 
-	cfg := config.Load()
+	cfg, err := config.Load()
+	if err != nil {
+		log.Fatalf("config error: %v", err)
+	}
+
 	server := httpapi.NewServer(cfg)
 
 	serverErr := make(chan error, 1)
@@ -30,7 +34,7 @@ func main() {
 		serverErr <- server.ListenAndServe()
 	}()
 
-	log.Printf("Server listening on :%s", cfg.Port)
+	log.Printf("Server listening on %s", cfg.Addr)
 
 	select {
 	case err := <-serverErr:
