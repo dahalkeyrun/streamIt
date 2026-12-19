@@ -12,6 +12,7 @@ import (
 
 	"github.com/dahalkeyrun/streamIt/internal/config"
 	"github.com/dahalkeyrun/streamIt/internal/httpapi"
+	"github.com/dahalkeyrun/streamIt/internal/realtime"
 )
 
 func main() {
@@ -21,7 +22,8 @@ func main() {
 		log.Fatalf("config error: %v", err)
 	}
 
-	server := httpapi.NewServer(cfg)
+	hub := realtime.NewHub()
+	server := httpapi.NewServer(cfg, hub)
 
 	serverErr := make(chan error, 1)
 
