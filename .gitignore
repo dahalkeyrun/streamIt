@@ -1,0 +1,14 @@
+# Build artifacts
+/server
+*.test
+*.out
+cover.out
+
+# Local environment
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
